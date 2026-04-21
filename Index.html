@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Trust Carwash | Premium Auto Care</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: sticky;
+      top: 0;
+      background: #0a1f44;
+      color: white;
+      padding: 12px;
+      text-align: center;
+      font-weight: bold;
+      z-index: 1000;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(rgba(10,31,68,0.7), rgba(10,31,68,0.7)),
+      url('https://images.unsplash.com/photo-1607863680198-23d4b2565df0');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 100px 20px;
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .hero h1 {
+      font-size: 34px;
+    }
+
+    .btn {
+      display: block;
+      width: 85%;
+      max-width: 320px;
+      margin: 12px auto;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .call { background: #00c853; color: white; }
+    .whatsapp { background: #25D366; color: white; }
+
+    /* SECTIONS */
+    .section {
+      padding: 30px 20px;
+      text-align: center;
+      animation: fadeInUp 1s ease;
+    }
+
+    .services, .testimonials {
+      display: grid;
+      gap: 15px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    /* FORM */
+    input, textarea {
+      width: 90%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    iframe {
+      width: 100%;
+      height: 260px;
+      border-radius: 12px;
+      border: none;
+    }
+
+    /* FLOATING WHATSAPP */
+    .float-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      padding: 15px;
+      border-radius: 50%;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+
+    footer {
+      background: #0a1f44;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+
+<body>
+
+<nav>
+  Trust Carwash | Embakasi East
+</nav>
+
+<section class="hero">
+  <h1>Elite Car Cleaning Experience</h1>
+  <p>Opposite Kenya Airways Pride Centre</p>
+
+  <button class="btn call" onclick="callNow()">📞 Call Now</button>
+  <button class="btn whatsapp" onclick="whatsappNow()">💬 WhatsApp</button>
+</section>
+
+<section class="section">
+  <h2>Our Services</h2>
+  <div class="services">
+    <div class="card"><h3>Basic Wash</h3><p>Quick clean & shine</p></div>
+    <div class="card"><h3>Full Detail</h3><p>Deep interior & exterior</p></div>
+    <div class="card"><h3>Engine Wash</h3><p>Safe professional cleaning</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>What Customers Say</h2>
+  <div class="testimonials">
+    <div class="card">“Best carwash in Embakasi! Fast and reliable.”</div>
+    <div class="card">“My car looked brand new. Highly recommend.”</div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Book Now</h2>
+
+  <input type="text" id="name" placeholder="Your Name">
+  <input type="tel" id="phone" placeholder="Phone Number">
+  <textarea id="service" placeholder="Service needed"></textarea>
+
+  <button class="btn call" onclick="submitForm()">Send Booking</button>
+</section>
+
+<section class="section">
+  <h2>Pay with M-Pesa</h2>
+  <div class="card">
+    <p><strong>send money:</strong> 0746472718</p>
+    <p><strong>Account:</strong> Yusuf Abdi</p>
+    <p>Send payment then confirm via WhatsApp</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Location</h2>
+  <iframe src="https://maps.google.com/maps?q=Embakasi East Nairobi&t=&z=15&output=embed"></iframe>
+</section>
+
+<div class="float-wa" onclick="whatsappNow()">💬</div>
+
+<footer>
+  © 2026 Trust Carwash | Nairobi
+</footer>
+
+<script>
+  const phoneNumber = "2547XXXXXXXX"; // 0746472718
+
+  function callNow() {
+    window.location.href = "tel:" + phoneNumber;0746472718
+  }
+
+  function whatsappNow() {
+    window.location.href = "https://wa.me/" + phoneNumber;0746472718
+  }
+
+  function submitForm() {
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const service = document.getElementById("service").value;
+
+    const message = `Booking:%0AName: ${name}%0APhone: ${phone}%0AService: ${service}`;
+
+    window.location.href = "https://wa.me/" + phoneNumber + "?text=" + message;0746472718
+  }
+</script>
+
+</body>
+</html>
